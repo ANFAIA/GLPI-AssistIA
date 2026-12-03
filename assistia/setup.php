@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/hook.php";
 
 define('PLUGIN_ASSISTIA_VERSION', '2.2.0');
 define('PLUGIN_ASSISTIA_MIN_GLPI', '11.0.0');
