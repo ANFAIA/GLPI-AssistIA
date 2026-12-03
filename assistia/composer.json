@@ -1,0 +1,16 @@
+{
+    "name": "walter/assistia",
+    "description": "Asistente IA local con Ollama para tickets en GLPI 11 y GLPI 12",
+    "type": "glpi-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Assistia\\": "src/"
+        }
+    }
+}
