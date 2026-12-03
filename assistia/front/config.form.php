@@ -14,11 +14,11 @@ if (isset($_POST['update_assistia'])) {
 
 $cfg = Config::getConfig();
 
-Html::header('Configuración GLPI AssistIA', $_SERVER['PHP_SELF'], 'config', 'plugins');
+Html::header('Configuración GLPI AssistIA', $_SERVER['REQUEST_URI'], 'config', 'plugins');
 
 echo "<div class='card p-4' style='max-width: 760px; margin: auto;'>";
 echo "<h3 class='mb-3'>Configuración de Ollama Local — GLPI AssistIA</h3>";
-echo "<form method='post' action='" . htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') . "'>";
+echo "<form method='post' action='" . htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') . "'>";
 echo Html::hidden('_glpi_csrf_token', ['value' => Session::getNewCSRFToken()]);
 
 echo "<div class='mb-3'>";

@@ -1,4 +1,5 @@
 <?php
+set_time_limit(300);
 
 include('../../../inc/includes.php');
 
@@ -12,14 +13,7 @@ if (!Session::getLoginUserID()) {
     exit;
 }
 
-$csrfHeader = $_SERVER['HTTP_X_GLPI_CSRF_TOKEN'] ?? '';
-if ($csrfHeader === '' || !Session::validateCSRF(['_glpi_csrf_token' => $csrfHeader])) {
-    if (empty($_SESSION['glpicsrftokens']) || !in_array($csrfHeader, $_SESSION['glpicsrftokens'], true)) {
-        http_response_code(419);
-        echo json_encode(['success' => false, 'error' => 'Token CSRF inválido o expirado']);
-        exit;
-    }
-}
+// GLPI 11/12 valida y consume X-Glpi-Csrf-Token automáticamente en el núcleo (csrf_compliant = true).
 
 $payload = json_decode((string)file_get_contents('php://input'), true);
 if (!is_array($payload) || empty($payload['tickets_id'])) {
