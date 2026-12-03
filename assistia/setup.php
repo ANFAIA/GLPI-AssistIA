@@ -3,7 +3,7 @@ include_once __DIR__ . "/hook.php";
 
 define('PLUGIN_ASSISTIA_VERSION', '2.2.0');
 define('PLUGIN_ASSISTIA_MIN_GLPI', '11.0.0');
-define('PLUGIN_ASSISTIA_MAX_GLPI', '12.99.99');
+define('PLUGIN_ASSISTIA_MAX_GLPI', '13.0.0');
 
 use Glpi\Plugin\Hooks;
 use GlpiPlugin\Assistia\TicketTab;
@@ -12,11 +12,11 @@ function plugin_init_assistia(): void
 {
     global $PLUGIN_HOOKS;
 
-    $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['assistia'] = true;
+    $PLUGIN_HOOKS['csrf_compliant']['assistia'] = true;
 
     if (Session::getLoginUserID()) {
         if (Session::haveRight('config', UPDATE)) {
-            $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['assistia'] = 'front/config.form.php';
+            $PLUGIN_HOOKS['config_page']['assistia'] = 'front/config.form.php';
         }
 
         Plugin::registerClass(TicketTab::class, [

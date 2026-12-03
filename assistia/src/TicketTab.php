@@ -32,7 +32,7 @@ class TicketTab extends CommonGLPI
         $ticketId = (int)$item->getID();
         $cfg = Config::getConfig();
         $model = htmlspecialchars((string)($cfg['ollama_model'] ?? 'qwen2.5:7b'), ENT_QUOTES, 'UTF-8');
-        $ajaxUrl = Plugin::getWebDir('assistia') . '/front/ajax_generate.php';
+        $ajaxUrl = ($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/assistia' . '/front/ajax_generate.php';
         $csrfToken = Session::getNewCSRFToken();
 
         echo "<div class='card p-3'>";
