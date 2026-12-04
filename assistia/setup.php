@@ -1,12 +1,8 @@
 <?php
-include_once __DIR__ . "/hook.php";
 
-define('PLUGIN_ASSISTIA_VERSION', '2.2.0');
-define('PLUGIN_ASSISTIA_MIN_GLPI', '11.0.0');
-define('PLUGIN_ASSISTIA_MAX_GLPI', '13.0.0');
-
-use Glpi\Plugin\Hooks;
 use GlpiPlugin\Assistia\TicketTab;
+
+define('PLUGIN_ASSISTIA_VERSION', '1.3.0');
 
 function plugin_init_assistia(): void
 {
@@ -20,8 +16,10 @@ function plugin_init_assistia(): void
         }
 
         Plugin::registerClass(TicketTab::class, [
-            'addtabon' => [Ticket::class]
+            'addtabon' => [Ticket::class],
         ]);
+
+        $PLUGIN_HOOKS['add_css']['assistia']        = 'css/chat_widget.css';$PLUGIN_HOOKS['add_javascript']['assistia'] = 'js/chat_widget.js';
     }
 }
 
@@ -30,31 +28,24 @@ function plugin_version_assistia(): array
     return [
         'name'         => 'GLPI AssistIA (Ollama Local)',
         'version'      => PLUGIN_ASSISTIA_VERSION,
-        'author'       => 'Walter Jesús Rodríguez Cervantes',
-        'license'      => 'GPLv2+',
-        'homepage'     => 'http://localhost',
+        'author'       => 'GLPI AssistIA',
+        'license'      => 'GPLv3+',
+        'homepage'     => '',
         'requirements' => [
             'glpi' => [
-                'min' => PLUGIN_ASSISTIA_MIN_GLPI,
-                'max' => PLUGIN_ASSISTIA_MAX_GLPI,
+                'min' => '10.0.0',
+                'max' => '12.99.99',
             ],
-            'php' => [
-                'min' => '8.2.0',
-            ]
-        ]
+        ],
     ];
 }
 
 function plugin_assistia_check_prerequisites(): bool
 {
-    if (!extension_loaded('curl') || !extension_loaded('json')) {
-        echo 'Se requieren las extensiones PHP curl y json.';
-        return false;
-    }
     return true;
 }
 
-function plugin_assistia_check_config(bool $verbose = false): bool
+function plugin_assistia_check_config(): bool
 {
     return true;
 }
